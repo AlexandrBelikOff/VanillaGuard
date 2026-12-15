@@ -1,0 +1,35 @@
+# Claim Block — functional specification
+
+Status: design baseline; implementation is not production-ready.
+
+## Confirmed rules
+
+- Claims may be created only in the Overworld (`minecraft:overworld`).
+- A Claim Block is the center marker for its claim.
+- Each player may own at most one active claim.
+- A claim protects a 100 × 100 block area on the X/Z plane and spans the full build height.
+- The horizontal distance between claim centers must be at least 500 blocks. A distance of exactly 500 is allowed.
+- Claim ownership must be stored using the player's stable API identifier (`player.id`), not the mutable player name.
+- The owner may break and relocate their own Claim Block.
+- Other players must not be able to break another owner's Claim Block.
+- PvP is not disabled by claims; claims protect property and interactions, not player damage.
+- Members must accept an invitation before joining a claim; a player may be a member of only one claim; the owner may revoke membership.
+
+## Implementation constraints
+
+- Target baseline: official Bedrock Dedicated Server 1.26.70.3 and `@minecraft/server` 2.11.0.
+- Reject claim creation outside `minecraft:overworld`.
+- Distance checks are performed in X/Z only; Y does not affect spacing.
+- Exactly 500 blocks is valid; values below 500 are invalid.
+- Persistent claim data must be versioned and validated. Corrupt or unsupported data must fail closed: do not silently treat it as an empty claim list or overwrite it.
+- Do not claim that placement is prevented until a supported, tested pre-placement mechanism exists. In the current API baseline, `playerPlaceBlock` is an after-event, and the previous `playerInteractWithBlock` cancellation test did not stop vanilla placement.
+
+## Decisions still to finalize
+
+- Exact 100 × 100 boundary convention around the center block (an even width requires a defined negative/positive offset).
+- Whether the 500-block spacing check uses Euclidean X/Z distance or a square/Chebyshev exclusion radius.
+- The supported interaction and world-change protection matrix (containers, doors, redstone, pistons, hoppers, dispensers, explosions, fluids, and other indirect changes) must be verified against the stable API and tested on the isolated BDS test server.
+
+## Current status
+
+This document records the design baseline only. It does not claim that claim placement, persistence, territory protection, membership, or exploit prevention is implemented.
