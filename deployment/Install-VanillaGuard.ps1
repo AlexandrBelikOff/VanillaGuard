@@ -41,7 +41,8 @@ function Update-PackList {
     $items += [pscustomobject]$Pack
 
     $json = ConvertTo-Json -InputObject @($items) -Depth 10
-    $json | Set-Content -LiteralPath $Path -Encoding UTF8
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Path, $json, $utf8NoBom)
 }
 
 if (-not (Test-Path -LiteralPath $PropertiesPath)) {
