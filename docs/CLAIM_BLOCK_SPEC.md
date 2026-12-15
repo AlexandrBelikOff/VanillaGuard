@@ -30,6 +30,8 @@ Status: design baseline; implementation is not production-ready.
 - The 500-block spacing check uses Euclidean distance in X/Z: `sqrt((x1-x2)^2 + (z1-z2)^2)`. Exactly 500 is allowed; less than 500 is rejected.
 - The supported interaction and world-change protection matrix (containers, doors, redstone, pistons, hoppers, dispensers, explosions, fluids, and other indirect changes) must be verified against the stable API and tested on the isolated BDS test server.
 
-## Current status
+## Current implementation status
 
-This document records the design baseline only. It does not claim that claim placement, persistence, territory protection, membership, or exploit prevention is implemented.
+Implemented in the current prototype: Overworld-only registration, one active claim per owner using `player.id`, the confirmed 100×100 geometry, Euclidean 500-block spacing, versioned validated storage, owner-only Claim Block breaking, and removal of the claim record when the owner breaks the marker.
+
+Placement rejection currently happens after vanilla placement: the block is set to air and an item is spawned at the player. This is not a cancellable pre-placement mechanism and requires runtime testing. Full territory protection, indirect world-change protection, member management, and exploit prevention are not implemented.
