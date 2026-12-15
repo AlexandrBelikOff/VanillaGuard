@@ -1,0 +1,13 @@
+{
+  "name": "vanillaguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VanillaGuard for Minecraft Bedrock Dedicated Server",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.11.0",
+    "typescript": "^5.9.3"
+  }
+}
