@@ -1,0 +1,11 @@
+{
+  "texture_data": {
+    "claim_block": {
+      "textures": "textures/blocks/claim_block"
+    }
+  },
+  "resource_pack_name": "VanillaGuard Resources",
+  "texture_name": "atlas.terrain",
+  "num_mip_levels": 4,
+  "padding": 8
+}
