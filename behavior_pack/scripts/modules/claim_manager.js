@@ -143,7 +143,11 @@ function isTooClose(a, x, z) {
     return dx * dx + dz * dz < MIN_CENTER_DISTANCE_SQUARED;
 }
 
-/** @param {import("@minecraft/server").Player} player */
+/**
+ * @param {import("@minecraft/server").Player} player
+ * @param {import("@minecraft/server").Dimension} dimension
+ * @param {import("@minecraft/server").Block} block
+ */
 function rejectPlacement(player, dimension, block) {
     try {
         block.setType("minecraft:air");
