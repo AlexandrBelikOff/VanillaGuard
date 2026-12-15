@@ -1,0 +1,23 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "VanillaGuard",
+    "description": "Vanilla+ server protection and monitoring system",
+    "uuid": "c39524fe-ea55-432b-9c33-4af5156cfaa3",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "98555407-11fe-4c0e-a854-ed06bbfab1de",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.11.0" },
+    { "uuid": "9c6ea770-0e8b-4056-9060-12a242cf4ee1", "version": [1, 0, 0] }
+  ]
+}
