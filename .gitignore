@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.log
+*.backup*
+*.bak
+.DS_Store
+Thumbs.db
+worlds/
+behavior_packs/
+resource_packs/
+server.properties
+allowlist.json
+permissions.json
