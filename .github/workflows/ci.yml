@@ -31,29 +31,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare deployment bundle
+      - name: Prepare one-folder deployment bundle
         run: |
           mkdir -p staging/VanillaGuard/behavior_packs/VanillaGuard_BP
           mkdir -p staging/VanillaGuard/resource_packs/VanillaGuard_RP
-          mkdir -p staging/VanillaGuard/world_pack_files
           cp -a behavior_pack/. staging/VanillaGuard/behavior_packs/VanillaGuard_BP/
           cp -a resource_pack/. staging/VanillaGuard/resource_packs/VanillaGuard_RP/
-          cat > staging/VanillaGuard/world_pack_files/world_behavior_packs.json <<'EOF'
-          [
-            {
-              "pack_id": "c39524fe-ea55-432b-9c33-4af5156cfaa3",
-              "version": [1, 0, 0]
-            }
-          ]
-          EOF
-          cat > staging/VanillaGuard/world_pack_files/world_resource_packs.json <<'EOF'
-          [
-            {
-              "pack_id": "9c6ea770-0e8b-4056-9060-12a242cf4ee1",
-              "version": [1, 0, 0]
-            }
-          ]
-          EOF
+          cp deployment/Install-VanillaGuard.ps1 staging/VanillaGuard/Install-VanillaGuard.ps1
           cp deployment/INSTALL.md staging/VanillaGuard/INSTALL.md
           cd staging
           zip -r ../VanillaGuard-BDS-Prototype.zip VanillaGuard
