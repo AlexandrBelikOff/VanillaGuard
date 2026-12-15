@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vanillaguard:claim_block",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "render_method": "opaque",
+          "texture": "claim_block"
+        }
+      }
+    }
+  }
+}
