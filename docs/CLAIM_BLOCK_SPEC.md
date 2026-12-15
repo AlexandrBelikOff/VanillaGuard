@@ -26,8 +26,8 @@ Status: design baseline; implementation is not production-ready.
 
 ## Decisions still to finalize
 
-- Exact 100 × 100 boundary convention around the center block (an even width requires a defined negative/positive offset).
-- Whether the 500-block spacing check uses Euclidean X/Z distance or a square/Chebyshev exclusion radius.
+- The claim is a 100 × 100 square on the X/Z plane, with offsets from -50 through +49 blocks on each axis relative to the Claim Block center.
+- The 500-block spacing check uses Euclidean distance in X/Z: `sqrt((x1-x2)^2 + (z1-z2)^2)`. Exactly 500 is allowed; less than 500 is rejected.
 - The supported interaction and world-change protection matrix (containers, doors, redstone, pistons, hoppers, dispensers, explosions, fluids, and other indirect changes) must be verified against the stable API and tested on the isolated BDS test server.
 
 ## Current status
